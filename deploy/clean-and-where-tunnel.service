@@ -1,0 +1,13 @@
+[Unit]
+Description=바로버림 (barobeorim) HTTPS (Cloudflare quick tunnel)
+After=network-online.target clean-and-where.service
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+ExecStart=/home/ec2-user/bin/cloudflared tunnel --no-autoupdate --url http://localhost:8501
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

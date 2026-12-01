@@ -1,0 +1,22 @@
+# 비밀값
+.env
+*.pem
+deploy.env
+
+# 파이썬 / 가상환경
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# 로그 / 맥 파일
+deploy_log.txt
+.DS_Store
+
+# 실험 중간 파일 (예전 버전)
+experiments/rag-v2_OCR.jsonl
+experiments/rag-v3_최종.jsonl
+
+# 쓰지 않는 원본 데이터
+data/raw/*리프트*
+data/raw/*가로휴지통현황*
