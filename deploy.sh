@@ -28,7 +28,7 @@ run 'cd ~/app && find . -mindepth 1 -maxdepth 1 ! -name .venv -exec rm -rf {} + 
 echo; echo "===== 3) 파일 올리기 (.venv, __pycache__, 로그 제외) ====="
 echo "\$ rsync -av ./ $HOST:~/app/"
 rsync -av --exclude '.venv' --exclude 'venv' --exclude '__pycache__' --exclude 'deploy_log.txt' \
-      --exclude 'eval_results' --exclude 'places_성동구.csv' --exclude '_ocr' --exclude 'experiments' --exclude '.DS_Store' --exclude 'deploy.env' \
+      --exclude 'eval_results' --exclude 'places_성동구.csv' --exclude '_ocr' --exclude 'experiments' --exclude '.DS_Store' --exclude 'deploy.env' --exclude 'docs' --exclude '.git' \
       -e "ssh ${SSH_OPTS[*]}" ./ "$HOST:~/app/"
 run 'ls -A ~/app'
 

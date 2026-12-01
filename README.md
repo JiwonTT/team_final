@@ -8,6 +8,14 @@
 - 배출 분류는 **일반쓰레기(종량제)** 또는 **재활용(종류)** 두 가지로만 안내
 - 위치 권한을 허용하지 않으면 한양대학교를 기본 위치로 사용
 
+## 시연
+
+<p align="center">
+  <img src="docs/demo.gif" alt="바로버림 시연: 질문 → 되묻기 → 배출 방법과 가까운 장소 지도" width="420">
+</p>
+
+<p align="center"><sub>1.5배속</sub></p>
+
 ## 구조
 
 ```
@@ -39,8 +47,9 @@
 | `experiment.py`, `run_experiment.sh` | RAG·청킹 전략 v1~v5 실험, Bedrock 평가용 jsonl |
 | `evaluate.py`, `run_agent_compare.sh` | 에이전트 모델 비교 (Nova Lite vs Sonnet 4.6) |
 | `eval_questions.csv` | 평가 질문 14개 |
-| `deploy.sh`, `deploy/`, `tunnel_url.sh` | EC2 배포, systemd 서비스, HTTPS 주소 확인 |
+| `deploy.sh`, `deploy/`, `tunnel_url.sh`, `deploy.env.example` | EC2 배포, systemd 서비스, HTTPS 주소 확인, 접속 정보 견본 |
 | `data/` | 공공데이터·안내문 원본, OCR 결과 ([data/README.md](data/README.md)) |
+| `docs/` | 시연 영상 (`demo.gif`) |
 | `experiments/` | 실험 결과 (`results.md`, `agent_compare.md`) |
 
 ## 실행
@@ -57,7 +66,7 @@ python load_docs.py               # data/ 안내문 → PGVector
 streamlit run app.py
 ```
 
-EC2 배포: `bash deploy.sh` (EC2 주소·키 경로는 스크립트 위쪽에서 수정)
+EC2 배포: `cp deploy.env.example deploy.env` 로 EC2 주소와 키 경로를 적은 뒤 `bash deploy.sh`
 
 ## 결과
 
